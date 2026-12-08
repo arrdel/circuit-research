@@ -20,6 +20,7 @@ from instrumentation.hooks import (
 InterventionKind = Literal[
     "patch",
     "interpolate",
+    "add",
     "zero_ablate",
     "mean_ablate",
     "random_norm_matched",
@@ -42,7 +43,7 @@ class InterventionSpec:
     seed: int = 0
 
     def __post_init__(self) -> None:
-        if self.kind in ("patch", "interpolate", "mean_ablate") and self.source_cache is None:
+        if self.kind in ("patch", "interpolate", "add", "mean_ablate") and self.source_cache is None:
             raise ValueError(f"Intervention kind='{self.kind}' requires source_cache.")
 
 
@@ -124,6 +125,8 @@ def _apply_tensor_edit(
             new_val = src_slice
         elif spec.kind == "interpolate":
             new_val = (1.0 - spec.alpha) * cur + spec.alpha * src_slice
+        elif spec.kind == "add":
+            new_val = cur + spec.alpha * src_slice
         else:
             raise ValueError(f"Unsupported intervention kind: {spec.kind}")
 

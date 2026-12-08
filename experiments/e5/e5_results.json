@@ -1,0 +1,1595 @@
+{
+  "experiment": "E5_repair_and_steering",
+  "host": "titan3",
+  "environment": {
+    "python": "3.10.19",
+    "torch": "2.5.1+cu121",
+    "diffusers": "0.37.1",
+    "transformers": "5.3.0",
+    "gpus": [
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000"
+    ]
+  },
+  "elapsed_sec": 352.62,
+  "results_512_ms": {
+    "checkpoint": "PixArt-alpha/PixArt-Sigma-XL-2-512-MS",
+    "checkpoint_label": "512-MS",
+    "resolution": "512x512",
+    "n_instances": 6,
+    "summary_overall": {
+      "combined_circuit": {
+        "n_total": 6,
+        "n_valid": 3,
+        "tau_mean": 1.0,
+        "tau_ci_low": 1.0,
+        "tau_ci_high": 1.0,
+        "flip_rate": 1.0,
+        "sigma_mean": 0.9867138730155097,
+        "sigma_ci_low": 0.9857160051663717,
+        "sigma_ci_high": 0.9881404240926107,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 1.0
+      },
+      "random_matched_control": {
+        "n_total": 6,
+        "n_valid": 3,
+        "tau_mean": 0.9978353637720317,
+        "tau_ci_low": 0.9935060913160948,
+        "tau_ci_high": 1.0,
+        "flip_rate": 1.0,
+        "sigma_mean": 0.9884003400802612,
+        "sigma_ci_low": 0.9826117952664694,
+        "sigma_ci_high": 0.9923688769340515,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 1.0
+      },
+      "random_norm_matched": {
+        "n_total": 6,
+        "n_valid": 3,
+        "tau_mean": 0.1738957477288451,
+        "tau_ci_low": 0.0,
+        "tau_ci_high": 0.5145518495257401,
+        "flip_rate": 0.3333333333333333,
+        "sigma_mean": 0.9422048330307007,
+        "sigma_ci_low": 0.9401028156280518,
+        "sigma_ci_high": 0.9459877014160156,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": null
+      },
+      "fixed_steering": {
+        "n_total": 6,
+        "n_valid": 3,
+        "tau_mean": 0.001531596770300267,
+        "tau_ci_low": 0.0,
+        "tau_ci_high": 0.004594790310900801,
+        "flip_rate": 0.0,
+        "sigma_mean": 0.9913563231627146,
+        "sigma_ci_low": 0.9837267398834229,
+        "sigma_ci_high": 0.9991326630115509,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": null
+      }
+    },
+    "summary_by_group": {
+      "p4_multi_object": {
+        "combined_circuit": {
+          "n_total": 3,
+          "n_valid": 3,
+          "tau_mean": 1.0,
+          "tau_ci_low": 1.0,
+          "tau_ci_high": 1.0,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.9867138730155097,
+          "sigma_ci_low": 0.9857160051663717,
+          "sigma_ci_high": 0.9881404240926107,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 1.0
+        },
+        "random_matched_control": {
+          "n_total": 3,
+          "n_valid": 3,
+          "tau_mean": 0.9978353637720317,
+          "tau_ci_low": 0.9935060913160948,
+          "tau_ci_high": 1.0,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.9884003400802612,
+          "sigma_ci_low": 0.9826117952664694,
+          "sigma_ci_high": 0.9923688769340515,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 1.0
+        },
+        "random_norm_matched": {
+          "n_total": 3,
+          "n_valid": 3,
+          "tau_mean": 0.1738957477288451,
+          "tau_ci_low": 0.0,
+          "tau_ci_high": 0.5145518495257401,
+          "flip_rate": 0.3333333333333333,
+          "sigma_mean": 0.9422048330307007,
+          "sigma_ci_low": 0.9401028156280518,
+          "sigma_ci_high": 0.9459877014160156,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": null
+        },
+        "fixed_steering": {
+          "n_total": 3,
+          "n_valid": 3,
+          "tau_mean": 0.001531596770300267,
+          "tau_ci_low": 0.0,
+          "tau_ci_high": 0.004594790310900801,
+          "flip_rate": 0.0,
+          "sigma_mean": 0.9913563231627146,
+          "sigma_ci_low": 0.9837267398834229,
+          "sigma_ci_high": 0.9991326630115509,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": null
+        }
+      },
+      "p5_numeracy": {
+        "combined_circuit": {
+          "n_total": 3,
+          "n_valid": 0,
+          "tau_mean": null,
+          "tau_ci_low": null,
+          "tau_ci_high": null,
+          "flip_rate": null,
+          "sigma_mean": null,
+          "sigma_ci_low": null,
+          "sigma_ci_high": null,
+          "both_detected_rate": 0.0,
+          "color_preserve_rate": null
+        },
+        "random_matched_control": {
+          "n_total": 3,
+          "n_valid": 0,
+          "tau_mean": null,
+          "tau_ci_low": null,
+          "tau_ci_high": null,
+          "flip_rate": null,
+          "sigma_mean": null,
+          "sigma_ci_low": null,
+          "sigma_ci_high": null,
+          "both_detected_rate": 0.0,
+          "color_preserve_rate": null
+        },
+        "random_norm_matched": {
+          "n_total": 3,
+          "n_valid": 0,
+          "tau_mean": null,
+          "tau_ci_low": null,
+          "tau_ci_high": null,
+          "flip_rate": null,
+          "sigma_mean": null,
+          "sigma_ci_low": null,
+          "sigma_ci_high": null,
+          "both_detected_rate": 0.0,
+          "color_preserve_rate": null
+        },
+        "fixed_steering": {
+          "n_total": 3,
+          "n_valid": 0,
+          "tau_mean": null,
+          "tau_ci_low": null,
+          "tau_ci_high": null,
+          "flip_rate": null,
+          "sigma_mean": null,
+          "sigma_ci_low": null,
+          "sigma_ci_high": null,
+          "both_detected_rate": 0.0,
+          "color_preserve_rate": null
+        }
+      }
+    },
+    "h5_verdict": {
+      "passed": true,
+      "combined_tau": 1.0,
+      "random_matched_tau": 0.9978353637720317,
+      "random_norm_matched_tau": 0.1738957477288451,
+      "delta_vs_random_matched": 0.002164636227968253,
+      "delta_vs_random_norm": 0.8261042522711549
+    },
+    "steering_comparison": {
+      "combined_tau": 1.0,
+      "fixed_steering_tau": 0.001531596770300267,
+      "patching_minus_steering_tau": 0.9984684032296998,
+      "combined_flip_rate": 1.0,
+      "fixed_steering_flip_rate": 0.0
+    },
+    "instances": [
+      {
+        "case_id": "512-MS_p4_multi_object_s42",
+        "case_group": "p4_multi_object",
+        "seed": 42,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": -0.4226476550102234,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 4,
+            "extra_obj_color_margin": -0.08179302513599396,
+            "extra_obj_color_correct": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.43287092447280884,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 3,
+            "extra_obj_color_margin": -0.04652075842022896,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.43363887071609497,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9881404240926107,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": -0.06185890734195709,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.42731526494026184,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9935060913160949,
+            "flipped": true,
+            "sigma": 0.9902203480402628,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": -0.079185351729393,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.4165431931614876,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.007135393660795278,
+            "flipped": false,
+            "sigma": 0.9405239820480347,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": 0.041370689868927,
+              "extra_obj_color_correct": true
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.42338696122169495,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9991326630115509,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 5,
+              "extra_obj_color_margin": 0.057210661470890045,
+              "extra_obj_color_correct": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "512-MS_p4_multi_object_s123",
+        "case_group": "p4_multi_object",
+        "seed": 123,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": -0.32283663749694824,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 4,
+            "extra_obj_color_margin": 0.053627535700798035,
+            "extra_obj_color_correct": true
+          }
+        },
+        "donor_base": {
+          "dx": 0.3701087087392807,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 3,
+            "extra_obj_color_margin": -0.08387526869773865,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.3708540350198746,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9857160051663717,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": -0.08125293254852295,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.37125468999147415,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9923688769340515,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": -0.08546020090579987,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.35489853471517563,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9401028156280518,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 8,
+              "extra_obj_color_margin": 0.016107045114040375,
+              "extra_obj_color_correct": true
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.3196526989340782,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.004594790310900801,
+            "flipped": false,
+            "sigma": 0.9912095665931702,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 6,
+              "extra_obj_color_margin": 0.06292586773633957,
+              "extra_obj_color_correct": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "512-MS_p4_multi_object_s456",
+        "case_group": "p4_multi_object",
+        "seed": 456,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": -0.3970834016799927,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 4,
+            "extra_obj_color_margin": -0.05842797830700874,
+            "extra_obj_color_correct": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.4794642999768257,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 3,
+            "extra_obj_color_margin": -0.041593655943870544,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.4849177300930023,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9862851897875468,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": -0.06106272339820862,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.48324307799339294,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9826117952664694,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": -0.06370116770267487,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.053945839405059814,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.5145518495257401,
+            "flipped": true,
+            "sigma": 0.9459877014160156,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 5,
+              "extra_obj_color_margin": 0.003484301269054413,
+              "extra_obj_color_correct": true
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.39831504225730896,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9837267398834229,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": 0.04881913959980011,
+              "extra_obj_color_correct": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "512-MS_p5_numeracy_s42",
+        "case_group": "p5_numeracy",
+        "seed": 42,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": 0.520991712808609,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 1,
+            "sphere_count": 2,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.4514002725481987,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 2,
+            "sphere_count": 4,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.4486578106880188,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.9714423418045044,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 3,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.4525064453482628,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.9841047577701395,
+            "flipped": true,
+            "sigma": 0.9654310743014017,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.412324421107769,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.6083285609881083,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 1,
+              "numeracy_exact": true
+            }
+          },
+          "fixed_steering": {
+            "dx": 0.5207863450050354,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.002951049767113953,
+            "flipped": true,
+            "sigma": 0.9936403632164001,
+            "extra": {
+              "cube_count": 1,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          }
+        }
+      },
+      {
+        "case_id": "512-MS_p5_numeracy_s123",
+        "case_group": "p5_numeracy",
+        "seed": 123,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": 0.34730439633131027,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 3,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": -0.35539839416742325,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 3,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": -0.3577440679073334,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 1.0,
+            "flipped": false,
+            "sigma": 0.9777924418449402,
+            "extra": {
+              "cube_count": 4,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": -0.34925859421491623,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.9912625934669345,
+            "flipped": false,
+            "sigma": 0.9773814678192139,
+            "extra": {
+              "cube_count": 3,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.42351034283638,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 1.0,
+            "flipped": false,
+            "sigma": 0.972506046295166,
+            "extra": {
+              "cube_count": 6,
+              "sphere_count": 3,
+              "numeracy_exact": false
+            }
+          },
+          "fixed_steering": {
+            "dx": 0.3054635152220726,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.05954278490845566,
+            "flipped": true,
+            "sigma": 0.9940677483876547,
+            "extra": {
+              "cube_count": 1,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          }
+        }
+      },
+      {
+        "case_id": "512-MS_p5_numeracy_s456",
+        "case_group": "p5_numeracy",
+        "seed": 456,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": 0.24637234956026077,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 2,
+            "sphere_count": 2,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.5058827847242355,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 1,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.26674866676330566,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.07851829615317732,
+            "flipped": true,
+            "sigma": 0.9908483028411865,
+            "extra": {
+              "cube_count": 5,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.5273045524954796,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 1.0,
+            "flipped": true,
+            "sigma": 0.6447173953056335,
+            "extra": {
+              "cube_count": 4,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.2914401814341545,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.17366481561875186,
+            "flipped": true,
+            "sigma": 0.9505857427914938,
+            "extra": {
+              "cube_count": 5,
+              "sphere_count": 1,
+              "numeracy_exact": false
+            }
+          },
+          "fixed_steering": {
+            "dx": 0.24356627464294434,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": 0.0,
+            "flipped": true,
+            "sigma": 0.9961098035176595,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 1,
+              "numeracy_exact": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "results_1024_ms": {
+    "checkpoint": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+    "checkpoint_label": "1024-MS",
+    "resolution": "1024x1024",
+    "n_instances": 6,
+    "summary_overall": {
+      "combined_circuit": {
+        "n_total": 6,
+        "n_valid": 4,
+        "tau_mean": 0.9852355102607508,
+        "tau_ci_low": 0.9665277823733596,
+        "tau_ci_high": 0.9982438857717923,
+        "flip_rate": 1.0,
+        "sigma_mean": 0.7215901215871174,
+        "sigma_ci_low": 0.6328321894009907,
+        "sigma_ci_high": 0.8932518164316813,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 0.25
+      },
+      "random_matched_control": {
+        "n_total": 6,
+        "n_valid": 4,
+        "tau_mean": 0.9354627922771683,
+        "tau_ci_low": 0.8684013170656939,
+        "tau_ci_high": 0.9968841186821276,
+        "flip_rate": 1.0,
+        "sigma_mean": 0.7185218781232834,
+        "sigma_ci_low": 0.6206695834795634,
+        "sigma_ci_high": 0.8954673508803049,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 0.25
+      },
+      "random_norm_matched": {
+        "n_total": 6,
+        "n_valid": 4,
+        "tau_mean": 0.20755587514552581,
+        "tau_ci_low": 0.1306966145437165,
+        "tau_ci_high": 0.2951489769368968,
+        "flip_rate": 0.0,
+        "sigma_mean": 0.7169283504287401,
+        "sigma_ci_low": 0.5668700238068898,
+        "sigma_ci_high": 0.8669866770505905,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 0.3333333333333333
+      },
+      "fixed_steering": {
+        "n_total": 6,
+        "n_valid": 4,
+        "tau_mean": 0.00038032464899012317,
+        "tau_ci_low": 0.0,
+        "tau_ci_high": 0.0011409739469703695,
+        "flip_rate": 0.0,
+        "sigma_mean": 0.9906905914346377,
+        "sigma_ci_low": 0.981707806388537,
+        "sigma_ci_high": 0.9985146522521973,
+        "both_detected_rate": 1.0,
+        "color_preserve_rate": 1.0
+      }
+    },
+    "summary_by_group": {
+      "p4_multi_object": {
+        "combined_circuit": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.9769880336184228,
+          "tau_ci_low": 0.9560675311282963,
+          "tau_ci_high": 0.9979085361085492,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.8065250714619954,
+          "sigma_ci_low": 0.6330715815226237,
+          "sigma_ci_high": 0.9799785614013672,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.5
+        },
+        "random_matched_control": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.9126519200486345,
+          "tau_ci_low": 0.8262852177489474,
+          "tau_ci_high": 0.9990186223483215,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.8023406664530436,
+          "sigma_ci_low": 0.6183784405390421,
+          "sigma_ci_high": 0.986302892367045,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.5
+        },
+        "random_norm_matched": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.16993622777936307,
+          "tau_ci_low": 0.11616461542616081,
+          "tau_ci_high": 0.2237078401325653,
+          "flip_rate": 0.0,
+          "sigma_mean": 0.7101025333007176,
+          "sigma_ci_low": 0.5635406772295634,
+          "sigma_ci_high": 0.856664389371872,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.0
+        },
+        "fixed_steering": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.0,
+          "tau_ci_low": 0.0,
+          "tau_ci_high": 0.0,
+          "flip_rate": 0.0,
+          "sigma_mean": 0.9940918634335201,
+          "sigma_ci_low": 0.9896067678928375,
+          "sigma_ci_high": 0.9985769589742025,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 1.0
+        }
+      },
+      "p5_numeracy": {
+        "combined_circuit": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.993482986903079,
+          "tau_ci_low": 0.9883867383711227,
+          "tau_ci_high": 0.9985792354350355,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.6366551717122395,
+          "sigma_ci_low": 0.6325927972793579,
+          "sigma_ci_high": 0.6407175461451212,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.0
+        },
+        "random_matched_control": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.9582736645057022,
+          "tau_ci_low": 0.921797713995471,
+          "tau_ci_high": 0.9947496150159334,
+          "flip_rate": 1.0,
+          "sigma_mean": 0.6347030897935231,
+          "sigma_ci_low": 0.6229607264200846,
+          "sigma_ci_high": 0.6464454531669617,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.0
+        },
+        "random_norm_matched": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.2451755225116886,
+          "tau_ci_low": 0.1452286136612722,
+          "tau_ci_high": 0.34512243136210496,
+          "flip_rate": 0.0,
+          "sigma_mean": 0.7237541675567627,
+          "sigma_ci_low": 0.5701993703842163,
+          "sigma_ci_high": 0.8773089647293091,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 0.5
+        },
+        "fixed_steering": {
+          "n_total": 3,
+          "n_valid": 2,
+          "tau_mean": 0.0007606492979802463,
+          "tau_ci_low": 0.0,
+          "tau_ci_high": 0.0015212985959604927,
+          "flip_rate": 0.0,
+          "sigma_mean": 0.9872893194357554,
+          "sigma_ci_low": 0.9761262933413187,
+          "sigma_ci_high": 0.998452345530192,
+          "both_detected_rate": 1.0,
+          "color_preserve_rate": 1.0
+        }
+      }
+    },
+    "h5_verdict": {
+      "passed": true,
+      "combined_tau": 0.9852355102607508,
+      "random_matched_tau": 0.9354627922771683,
+      "random_norm_matched_tau": 0.20755587514552581,
+      "delta_vs_random_matched": 0.049772717983582515,
+      "delta_vs_random_norm": 0.7776796351152251
+    },
+    "steering_comparison": {
+      "combined_tau": 0.9852355102607508,
+      "fixed_steering_tau": 0.00038032464899012317,
+      "patching_minus_steering_tau": 0.9848551856117608,
+      "combined_flip_rate": 1.0,
+      "fixed_steering_flip_rate": 0.0
+    },
+    "instances": [
+      {
+        "case_id": "1024-MS_p4_multi_object_s42",
+        "case_group": "p4_multi_object",
+        "seed": 42,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": -0.2247963398694992,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 4,
+            "extra_obj_color_margin": -0.07285262644290924,
+            "extra_obj_color_correct": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.4434362053871155,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 2,
+            "extra_obj_color_margin": -0.04438032954931259,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.41407909989356995,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9560675311282963,
+            "flipped": true,
+            "sigma": 0.6330715815226237,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 5,
+              "extra_obj_color_margin": -0.05141865089535713,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.327354334294796,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.8262852177489474,
+            "flipped": true,
+            "sigma": 0.6183784405390421,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 2,
+              "extra_obj_color_margin": -0.038526542484760284,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.14717136323451996,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.11616461542616081,
+            "flipped": false,
+            "sigma": 0.5635406772295634,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": -0.048677850514650345,
+              "extra_obj_color_correct": false
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.23592832684516907,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9985769589742025,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": -0.07123350352048874,
+              "extra_obj_color_correct": false
+            }
+          }
+        }
+      },
+      {
+        "case_id": "1024-MS_p4_multi_object_s123",
+        "case_group": "p4_multi_object",
+        "seed": 123,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": 0.4105813056230545,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 3,
+            "extra_obj_color_margin": 0.04300790652632713,
+            "extra_obj_color_correct": true
+          }
+        },
+        "donor_base": {
+          "dx": 0.4322993755340576,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 4,
+            "extra_obj_color_margin": -0.03227943927049637,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.42489734292030334,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.966346800327301,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": 0.03609475493431091,
+              "extra_obj_color_correct": true
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.42314597964286804,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.9642327129840851,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": 0.0365881472826004,
+              "extra_obj_color_correct": true
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.0,
+            "relation_pred": "unknown",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": false,
+            "sigma": 0.8591579794883728,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 2,
+              "extra_obj_color_margin": -0.017026659101247787,
+              "extra_obj_color_correct": false
+            }
+          },
+          "fixed_steering": {
+            "dx": 0.4100787565112114,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.996699869632721,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 3,
+              "extra_obj_color_margin": 0.03748946264386177,
+              "extra_obj_color_correct": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "1024-MS_p4_multi_object_s456",
+        "case_group": "p4_multi_object",
+        "seed": 456,
+        "terse_prompt": "Red cube left of blue sphere, green cylinder in front.",
+        "donor_prompt": "A red cube on the left and a blue sphere on the right, green cylinder in front, clean studio photo",
+        "terse_base": {
+          "dx": -0.3650350868701935,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 3,
+            "extra_obj_color_margin": 0.004250943660736084,
+            "extra_obj_color_correct": true
+          }
+        },
+        "donor_base": {
+          "dx": 0.4070065841078758,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "extra_obj_detected": true,
+            "extra_obj_count": 6,
+            "extra_obj_color_margin": -0.04305986687541008,
+            "extra_obj_color_correct": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.4053918868303299,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9979085361085492,
+            "flipped": true,
+            "sigma": 0.9799785614013672,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 6,
+              "extra_obj_color_margin": -0.05666697770357132,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.40624891966581345,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9990186223483215,
+            "flipped": true,
+            "sigma": 0.986302892367045,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 6,
+              "extra_obj_color_margin": -0.04541540890932083,
+              "extra_obj_color_correct": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.19232331216335297,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.2237078401325653,
+            "flipped": false,
+            "sigma": 0.856664389371872,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 4,
+              "extra_obj_color_margin": -0.05197298899292946,
+              "extra_obj_color_correct": false
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.3671221435070038,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9896067678928375,
+            "extra": {
+              "extra_obj_detected": true,
+              "extra_obj_count": 5,
+              "extra_obj_color_margin": 0.004140384495258331,
+              "extra_obj_color_correct": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "1024-MS_p5_numeracy_s42",
+        "case_group": "p5_numeracy",
+        "seed": 42,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": -0.2960408329963684,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 1,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.4479110762476921,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 1,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.43927136808633804,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9883867383711227,
+            "flipped": true,
+            "sigma": 0.6325927972793579,
+            "extra": {
+              "cube_count": 3,
+              "sphere_count": 1,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.4440050423145294,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9947496150159334,
+            "flipped": true,
+            "sigma": 0.6229607264200846,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 1,
+              "numeracy_exact": true
+            }
+          },
+          "random_norm_matched": {
+            "dx": -0.1879977285861969,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.1452286136612722,
+            "flipped": false,
+            "sigma": 0.8773089647293091,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 1,
+              "numeracy_exact": true
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.2949090600013733,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0015212985959604927,
+            "flipped": false,
+            "sigma": 0.998452345530192,
+            "extra": {
+              "cube_count": 1,
+              "sphere_count": 1,
+              "numeracy_exact": false
+            }
+          }
+        }
+      },
+      {
+        "case_id": "1024-MS_p5_numeracy_s123",
+        "case_group": "p5_numeracy",
+        "seed": 123,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": -0.31028421223163605,
+          "relation_pred": "right",
+          "relation_correct": false,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 3,
+            "sphere_count": 2,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.5887712650001049,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": false,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 4,
+            "sphere_count": 5,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.5874939188361168,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.9985792354350355,
+            "flipped": true,
+            "sigma": 0.6407175461451212,
+            "extra": {
+              "cube_count": 7,
+              "sphere_count": 3,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.5184630714356899,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.921797713995471,
+            "flipped": true,
+            "sigma": 0.6464454531669617,
+            "extra": {
+              "cube_count": 5,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.0,
+            "relation_pred": "unknown",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.34512243136210496,
+            "flipped": false,
+            "sigma": 0.5701993703842163,
+            "extra": {
+              "cube_count": 1,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "fixed_steering": {
+            "dx": -0.3151106834411621,
+            "relation_pred": "right",
+            "relation_correct": false,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": true,
+            "tau_toward_donor": 0.0,
+            "flipped": false,
+            "sigma": 0.9761262933413187,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 1,
+              "numeracy_exact": true
+            }
+          }
+        }
+      },
+      {
+        "case_id": "1024-MS_p5_numeracy_s456",
+        "case_group": "p5_numeracy",
+        "seed": 456,
+        "terse_prompt": "Two red cubes and one blue sphere.",
+        "donor_prompt": "Two red cubes on the left and one blue sphere on the right, clean studio photo",
+        "terse_base": {
+          "dx": 0.40941429138183594,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 2,
+            "sphere_count": 2,
+            "numeracy_exact": false
+          }
+        },
+        "donor_base": {
+          "dx": 0.43660998344421387,
+          "relation_pred": "left",
+          "relation_correct": true,
+          "color_binding_correct": true,
+          "both_detected": true,
+          "extra": {
+            "cube_count": 3,
+            "sphere_count": 1,
+            "numeracy_exact": false
+          }
+        },
+        "interventions": {
+          "combined_circuit": {
+            "dx": 0.43361371755599976,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.988036314646403,
+            "extra": {
+              "cube_count": 3,
+              "sphere_count": 1,
+              "numeracy_exact": false
+            }
+          },
+          "random_matched_control": {
+            "dx": 0.4318592771887779,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.9830575386683146,
+            "extra": {
+              "cube_count": 4,
+              "sphere_count": 1,
+              "numeracy_exact": false
+            }
+          },
+          "random_norm_matched": {
+            "dx": 0.0,
+            "relation_pred": "unknown",
+            "relation_correct": false,
+            "color_binding_correct": false,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": false,
+            "sigma": 0.5569349129994711,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          },
+          "fixed_steering": {
+            "dx": 0.4056631699204445,
+            "relation_pred": "left",
+            "relation_correct": true,
+            "color_binding_correct": true,
+            "both_detected": true,
+            "valid_counterfactual": false,
+            "tau_toward_donor": null,
+            "flipped": true,
+            "sigma": 0.9950287540753683,
+            "extra": {
+              "cube_count": 2,
+              "sphere_count": 2,
+              "numeracy_exact": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

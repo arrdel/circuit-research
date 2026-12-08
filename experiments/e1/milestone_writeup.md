@@ -1,6 +1,6 @@
 # CIRCUIT First-Milestone Write-Up (Week 1 Finalized Draft)
 
-Status: Finalized Week 1 draft for Muse and Adele review. Every figure below traces directly to saved JSONs and images in `experiments/e0/`, `experiments/e1/`, and `experiments/e3/`.
+Status: Week 1 + Day 7 updated draft for Muse and Adele review. Every figure below traces directly to saved JSONs and images in `experiments/e0/`, `experiments/e1/`, `experiments/e3/`, and `experiments/e4/`.
 
 ## 1. Research Question and Experimental Setup
 
@@ -83,6 +83,22 @@ Both the E3 pilot (`dev`, `N=7` valid, `experiments/e3/e3_pilot_results.json`) a
   - `L10H15 @ W1[4-7]`: `tau_spatial = 0.3129` (`flip = 0.2308`) vs `tau_color = 0.012` (`flip = 0.0000`).
   - `L11H01 @ W1[4-7]`: `tau_color = 0.3820` (`flip = 0.3333`) vs `tau_spatial = 0.1123` (`flip = 0.0769`).
 
+### 2.8 E4 Generalization: Terse Rescue and OOD Object Splits (`experiments/e4/e4_results.json`)
+
+1. **Terse-Template Rescue (`512-MS`, `N=8` failing `"to_the_side_of"` instances):**
+   - `L3H02 @ W1[4-7]` alone fails (`tau = 0.0297`, `flip = 0.0000`), because terse prompts fail downstream of early text reading.
+   - `L10-11 coalition @ W1[4-7]` reaches `tau = 0.4683` (`flip = 0.6250`, `sigma = 0.8725`).
+   - `L6-7 attn1_out @ W2[8-11]` reaches `tau = 0.8478` (`flip = 1.0000`, `sigma = 0.7966`, `color_preserve_rate = 0.3333`).
+   - `combined_circuit` (`L3H02 + L10-11 coalition + L6-7 attn1_out`) rescues `8/8` instances (`tau = 0.8438`, `flip = 1.0000`, `sigma = 0.8866`, `color_preserve_rate = 0.6667`), vs `random_head` (`tau = 0.0027`, `flip = 0.0000`).
+2. **Exact E0 Failures (`1024-MS`, `e0_p1_s42`, `e0_p1_s123`, `e0_p4_s42`, `e0_p5_s42`):**
+   - `combined_circuit` flips `e0_p1_s42` (`dx` from `-0.3849` to `+0.4371`, `tau = 0.9939`) and `e0_p1_s123` (`dx` from `-0.4370` to `+0.4694`, `tau = 1.0000`), and flips `e0_p4_s42` (`tau = 0.9797`) and `e0_p5_s42` (`tau = 0.9864`).
+   - **Layout-vs-Color Trade-off:** On `e0_p1_s42` (and `e0_p1_s123`, `e0_p5_s42`), `color_binding_correct` becomes `false` after rescue: the spatial layout flips cleanly to match the donor, but color binding breaks (leaving residual color tint/leakage).
+3. **OOD Spatial Generalization (`512-MS`, unseen objects `teddy bear`, `suitcase`, `cake`, `backpack`, `N=9` valid):**
+   - `L10-11 @ W1[4-7]`: `tau = 0.9901` (`95% CI [0.9807, 0.9977]`, `flip = 1.0000`, `sigma = 0.9159`), `L6-7 attn1_out @ W2[8-11]`: `tau = 0.9968` (`flip = 1.0000`), `L2-3 @ W1[4-7]`: `tau = 0.8196` (`flip = 0.7778`), vs `ctrl_random_head` (`0.0005`), `ctrl_wrong_timestep` (`0.0043`), `ctrl_same_prompt_noop` (`0.0000`). The spatial routing circuit generalizes 100% to OOD objects.
+4. **OOD Color Binding Negative Result (`512-MS`, `N=7 of 9` valid):**
+   - `L10-11 @ W1[4-7]`: `tau_color = 0.1128` (`95% CI [0.0442, 0.2009]`, `flip = 0.0000`, `sigma = 0.9890`), `L11H01 @ W1[4-7]`: `tau_color = 0.0791` (`flip = 0.0000`), `L2-3 @ W1[4-7]`: `0.0315`, vs `ctrl_random_head` (`0.0398`).
+   - **Seed-Variation Trade-off:** `ctrl_seed_variation` (`s+999`) reaches `tau_color = 0.2780` (`flip = 0.1429`), beating circuit patching on OOD color. Unlike spatial layout, color binding does not generalize to these OOD objects under `L10-11` / `L11H01` patching (`experiments/e4/e4_results.json`).
+
 ## 3. Honest Limitations and Per-Instance Artifacts
 
 1. **Imperfect binary flip rates:** Spatial flip rate is `0.6923` (`512-MS` test) and `0.4286` (`1024-MS`); color-binding flip rate is `0.1429` (`512-MS` E3 pilot) and `0.3333` (`512-MS` E3 full).
@@ -91,7 +107,8 @@ Both the E3 pilot (`dev`, `N=7` valid, `experiments/e3/e3_pilot_results.json`) a
    - `spatial_lr_test_0011` (`seed=42`): patching flipped the purple umbrella back to the left, but the right-hand apple turned red instead of green.
 3. **Small sample size on `1024-MS`:** The `1024-MS` confirmation tested 3 pairs x 3 seeds (`N=7` valid) at `L10-11` and `L2-3` rather than a full 14-layer-group x 5-window sweep.
 4. **Prompt-to-Prompt competitiveness:** P2P (`A_clean` injection) beat patching on the `N=6` pilot (`0.8261` vs `0.7104`) and matched it on the `N=12` test split (`0.6702` vs `0.6903`).
-5. **Partial E3 exploration outside `W1[4-7]`:** Because E3 tested `L10-11` and `L2-3` at `W1[4-7]` (`tau_color = 0.3535`, `flip = 0.3333`), it remains open whether later layers (`L12-27`) or `W2[8-11]` carry additional color-binding capacity beyond `L11H01`.
+5. **Partial E3 exploration outside `W1[4-7]` (resolved by `experiments/e3/e3_color_scan.json`):** The full `L0-27 x W0-4` scan (`N=12`) confirmed no color-binding hotspot exists outside `L10-11 @ W1[4-7]` (`0.4090`) and `L6-7 attn1_out @ W2[8-11]` (`0.3621`).
+6. **Rescue and OOD trade-offs (`experiments/e4/e4_results.json`):** Rescuing `1024-MS` E0 failures (`e0_p1_s42`, `e0_p1_s123`, `e0_p5_s42`) flips spatial layout (`tau >= 0.986`) but breaks `color_binding_correct` (`false`), and OOD color binding fails (`tau_color = 0.1128`, `7 of 9` valid) with `ctrl_seed_variation` (`0.2780`) exceeding patching.
 
 ## 4. Week 4 Go/No-Go Decision Note
 
@@ -101,7 +118,7 @@ Both the E3 pilot (`dev`, `N=7` valid, `experiments/e3/e3_pilot_results.json`) a
 1. Both opening operations passed all pilot and full-sweep causal gates on object-disjoint `test` splits with tight controls (`random_head <= 0.014`, `wrong_timestep <= 0.005`, `same_prompt_noop = 0.000`).
 2. Spatial relation transfer replicated across resolutions (`512-MS` `0.6903` and `1024-MS` `0.4901`).
 3. We uncovered concrete, falsifiable mechanistic structure: a cross-attention-to-self-attention handoff (`L3H2` -> `L10-11` -> `L6-7 attn1_out = 0.9424`), head-level double dissociation between spatial (`L3H02`, `L10H15`) and color binding (`L11H01`), and a clear 7-baseline separation showing why observational metrics (`Zarei`, `Maliha`, `Revelio` probe) miss the circuit while `P2P` (`rho = 0.483`) and `DAAM` (`rho = 0.370`) partially align.
+4. E4 confirmed 100% OOD spatial generalization (`0.9901`) and `8/8` terse-template rescue (`0.8438`), while exposing OOD color non-generalization (`0.1128`, `7 of 9` valid) and the layout-vs-color trade-off on `1024-MS` E0 rescues.
 
-**Targeted priorities for E4/E5 based on these limitations:**
-- In E4, test OOD objects (`ood` split) AND test whether injecting `L3H02` + `L10-11` / `L6-7 attn1_out` rescues terse preposition-insensitive `"left of / right of"` failures from E0 (`p1` vs `p3`) and multi-object E0 failures (`p4`, `p5`).
-- Check a full `L0-27 x W0-4` scan for E3 color binding (or `attn1_out` / `ff_out` for color) to test whether additional color-binding capacity sits outside `L10-11 @ W1[4-7]`.
+**Forward Note:**
+- E5 systematic repair (`p4` multi-object and `p5` numeracy on `512-MS` and `1024-MS` with matched-strength random controls) + Meral-style fixed steering comparison are running, followed by the OOD color failure probe and the E6 second-architecture decision.

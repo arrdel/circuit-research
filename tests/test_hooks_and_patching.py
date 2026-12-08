@@ -145,3 +145,32 @@ def test_capture_and_selective_cond_branch_patching() -> None:
         clean_cache.get(0, 1, "block_out").float(),
         atol=1e-5,
     )
+
+    # Additive constant steering vector (broadcast across sequence tokens)
+    steer_cache = ActivationCache()
+    d_inner = clean_cache.get(0, 1, "attn2_head_pre_proj").shape[-1]
+    steer_cache.set(0, 1, "attn2_head_pre_proj", torch.full((1, 1, d_inner), 0.25))
+    add_spec = InterventionSpec(
+        kind="add",
+        hook_point="attn2_head_pre_proj",
+        layers=[1],
+        steps=[0],
+        heads=[1],
+        source_cache=steer_cache,
+        branch="cond",
+        alpha=1.0,
+    )
+    ctrl_add = InterventionController(model, [add_spec])
+    with torch.no_grad(), ctrl_add.active():
+        ctrl_add.on_step_start(0, t[0])
+        out_add = model(
+            x,
+            encoder_hidden_states=enc_corrupt,
+            encoder_attention_mask=mask,
+            timestep=t,
+            added_cond_kwargs=added,
+            return_dict=False,
+        )[0]
+        ctrl_add.on_step_end(0, t[0], x)
+    assert torch.allclose(out_add[0], out_corrupt[0], atol=1e-5)
+    assert not torch.allclose(out_add[1], out_corrupt[1], atol=1e-5)

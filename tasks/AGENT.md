@@ -1162,5 +1162,20 @@ source file.
 
 ### Report
 
-(Append below: status per task, what was done with evidence, blockers,
-open questions.)
+(Completed on `titan3` using local `NVIDIA RTX A6000` GPUs because `ai-lab2` GPUs 0-3 were 94-100% occupied with <= 829 MiB free.)
+
+- **Task 1 (E5 repair + steering comparison): DONE.**
+  - Script: `experiments/e5/e5_repair_and_steering.py`; Results: `experiments/e5/e5_results.json`; Run log: `experiments/e5/e5_run_log.md`; Images & grids: `experiments/e5/images/`, `experiments/e5/e5_512_ms_grid.png`, `experiments/e5/e5_1024_ms_grid.png`.
+  - **H5 Verdict (`passed = true`, with mechanistic caveat):**
+    - On `512-MS` (`N=3` valid from `p4_multi_object`; `p5_numeracy` had `0/3` valid because base terse did not invert `dx`), `combined_circuit` (`L3H02 + L10-11 coalition + L6-7 attn1_out`) achieves `tau = 1.0000` (`flip = 1.0000`, `sigma = 0.9867`) vs `random_norm_matched` `tau = 0.1739` (`flip = 0.3333`, delta `+0.8261`) and `random_matched_control` (matched-footprint off-circuit `L14-17`) `tau = 0.9978` (`flip = 1.0000`, delta `+0.0022`).
+    - On `1024-MS` (`N=4` valid: `p4` seeds `42, 456` and `p5` seeds `42, 123`), `combined_circuit` achieves `tau = 0.9852` (`flip = 1.0000`, `sigma = 0.7216`; `p4: 0.9770`, `p5: 0.9935`) vs `random_norm_matched` `tau = 0.2076` (`flip = 0.0000`, delta `+0.7777`) and `random_matched_control` `tau = 0.9355` (`flip = 1.0000`, delta `+0.0498`; `p4: 0.9127`, `p5: 0.9583`).
+    - Caveat reported plainly: `random_matched_control` scores high (`0.9978` / `0.9355`) because it includes full-token `L16-17 attn1_out @ W2[8-11]`, showing that overwriting the entire spatial self-attention output at mid-late layers transfers donor layout even off-circuit, unlike the sharply localized cross-attention heads (`L3H02`, `L10-11`).
+  - **Steering Comparison:** Input-dependent `combined_circuit` patching beats Meral-style fixed steering (constant shift fitted to donor-terse residuals on 4 disjoint E4 dev prompts x 2 seeds, no reward) by **`+0.9985` `tau`** on `512-MS` (`1.0000` vs `0.0015`, `flip = 1.0000` vs `0.0000`) and **`+0.9849` `tau`** on `1024-MS` (`0.9852` vs `0.0004`, `flip = 1.0000` vs `0.0000`).
+- **Task 2 (OOD color failure probe): DONE.**
+  - Script: `experiments/e4/e4_ood_color_probe.py`; Results: `experiments/e4/e4_ood_color_probe.json`; Run log: `experiments/e4/e4_ood_color_probe_run_log.md`; Grids: `experiments/e4/e4_ood_weak_prior_color_grid.png`, `experiments/e4/e4_ood_cross_donor_color_grid.png`.
+  - **Variant 1 (Weak-color-prior OOD objects `pillow`, `bucket`, `towel`, `box`, `lamp`, `plate`; `512-MS`, `N=8/9` valid):** `L10-11_W1` `tau_color = 0.0787` (`flip = 0.0000`), `L11H01_W1` `tau_color = 0.0850` (`flip = 0.0000`), `random_head` `0.0033`, while `seed_variation_L10-11` (`0.1423`, `flip = 0.0000`) still exceeds patching (`seed_variation_L11H01 = 0.0366`).
+  - **Variant 2 (Cross-OOD donor -> OOD target; `512-MS`, `N=6/9` valid):** `L10-11_W1` `tau_color = 0.0619` (`flip = 0.0000`), `L11H01_W1` `tau_color = 0.0578` (`flip = 0.0000`), `random_head` `0.0212`, `seed_variation_L10-11` `0.0519`, `seed_variation_L11H01` `0.0137`.
+  - **Diagnosis:** The OOD color failure is **circuit-bound** (not prior-driven): eliminating canonical object-color priors does not restore `L10-11` or `L11H01` color transfer.
+- **Task 3 (Milestone write-up update): DONE.**
+  - Updated `experiments/e1/milestone_writeup.md` with Day 7 E4 terse rescue (`0.8438`, `8/8`; `L6-7 attn1_out` `0.8478`), OOD spatial (`0.9901`) vs OOD color (`0.1128`, `7 of 9` valid, negative), `L0-27` color scan (`experiments/e3/e3_color_scan.json`), paired P2P (`N=13` shared, tied), both trade-offs (`e0_p1_s42` breaks color on rescue; `ctrl_seed_variation` `0.2780` beats patching on OOD color), and the forward note.
+- **Verification:** `pytest -v` passed (`8 passed`, including new `kind="add"` steering test in `tests/test_hooks_and_patching.py`). Zero em dashes and zero Lenovo headers in all modified/new files.
