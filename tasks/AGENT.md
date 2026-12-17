@@ -1294,5 +1294,19 @@ Done when the outline exists with every claim tied to evidence.
 
 ### Report
 
-(Append below: status per task, what was done with evidence, blockers,
-open questions.)
+(Completed locally on `titan3` using free `NVIDIA RTX A6000` GPUs.)
+
+- **Task 1 (E6 second-architecture replication on SDXL): DONE (FLUX.1-dev skipped as gated).**
+  - Script: `experiments/e6/e6_sdxl_replication.py`; Results: `experiments/e6/e6_results.json`; Run log: `experiments/e6/e6_run_log.md`; Images & grid: `experiments/e6/images/`, `experiments/e6/e6_sdxl_grid.png`.
+  - **FLUX status:** `black-forest-labs/FLUX.1-dev` is `gated: auto` on HuggingFace and no `HF_TOKEN` is configured on this host; reported plainly and stopped at `SDXL-base-1.0` (`stabilityai/stable-diffusion-xl-base-1.0`, `1024x1024`, `bfloat16`, `EulerDiscreteScheduler`, 20 steps, CFG 7.5).
+  - **SDXL Results (`N=5/12` valid counterfactuals across 4 `test` pairs x 3 seeds):**
+    - Peak cell: `down_2_b @ W0[0-3]`: `tau = 0.8020` (`95% CI [0.4059, 1.0000]`, `flip = 0.8000`, `sigma = 0.9058`).
+    - `top3_heads` (`blocks.7.attn2:H12 + blocks.0.attn2:H13,H14`): `tau = 0.8133` (`flip = 0.8000`, `sigma = 0.9173`); `top1_head`: `0.4509` (`flip = 0.4000`); `top6_heads`: `0.6061` (`flip = 0.6000`).
+    - Controls: `ctrl_wrong_timestep` (`W4[16-19]`): `0.0002`, `ctrl_same_prompt_noop`: `0.0000`, `ctrl_seed_variation`: `0.2136` (`flip = 0.2000`, `sigma = 0.7768`), **`ctrl_random_head`: `0.4526` (`flip = 0.4000`)**.
+    - **Verdict:** Early-step (`W0[0-3]`) and bottleneck-stage (`down_2_b`) spatial cross-attention transfer **replicates** off PixArt-Sigma onto SDXL (`top3_heads = 0.8133` vs `seed_variation = 0.2136` and `wrong_timestep = 0.0002`), **but head-level structure is distributed/redundant** rather than sharply localized like PixArt-Sigma (`ctrl_random_head = 0.4526` ties `top1_head = 0.4509`, and 26/40 scanned heads in `blocks.0/7` have `tau >= 0.40`).
+- **Task 2 (Self-attention `attn1_out` layout-channel sweep): DONE.**
+  - Script: `experiments/e5/attn1_layout_sweep.py`; Results: `experiments/e5/attn1_layout_sweep.json`; Plot: `experiments/e5/attn1_layout_sweep.png`; Run log: `experiments/e5/attn1_layout_sweep_run_log.md`.
+  - **`512-MS` (`L0-27` across 14 layer groups @ `W2[8-11]`, `N=10/15` valid):** `attn1_out` is **multi-band distributed** across mid-to-late layers: `L0-1 = 0.0049`, `L2-3 = 0.0690`, `L4-5 = 0.4893`, **`L6-7 = 0.8869` (`flip = 0.9000`)**, `L8-9 = 0.7206`, `L10-11 = 0.2130`, `L12-13 = 0.2471`, `L14-15 = 0.7894`, `L16-17 = 0.5069`, `L18-19 = 0.7624`, `L20-21 = 0.0284`, `L22-23 = 0.1133`, `L24-25 = 0.7078`, `L26-27 = 0.1069`. Controls: `random_head_L3H10_W2 = 0.0004`, `same_prompt_noop_L6-7_W2 = 0.0000`, `wrong_timestep_L6-7_W4 = 0.5185`.
+- **Task 3 (Technical report outline): DONE.**
+  - Created `paper/report_outline.md` covering all 7 core claims, 7 figures mapped to source files, 5 plain-language limitations, and related-work positioning against all verified papers in `research/reading-notes-2026-11-24.md`.
+- **Verification:** `pytest -v` (`8 passed`), zero em dashes and zero Lenovo headers in all new/modified files.
