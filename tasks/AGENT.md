@@ -1310,3 +1310,123 @@ Done when the outline exists with every claim tied to evidence.
 - **Task 3 (Technical report outline): DONE.**
   - Created `paper/report_outline.md` covering all 7 core claims, 7 figures mapped to source files, 5 plain-language limitations, and related-work positioning against all verified papers in `research/reading-notes-2026-11-24.md`.
 - **Verification:** `pytest -v` (`8 passed`), zero em dashes and zero Lenovo headers in all new/modified files.
+
+---
+
+## Day 10: runs after Day 9 reports (written Thu Dec 17, 2026)
+
+Day numbers are sequential work blocks, not calendar dates: Days 1-4 ran
+Nov 24, Days 5-6 ran Nov 25, Day 7 ran Nov 26, Day 8 ran Dec 7-8, Day 9
+ran Dec 17. Do not let the header dates confuse the order. Today: the
+release phase. Complete every left-out task that does not need Adele's
+credentials or decisions; the blocked items are named at the end.
+
+### Review of Day 9 (Muse, Dec 17)
+
+Verified against the evidence, not the report alone.
+
+- Task 1 verified. E6 SDXL replication (e6_results.json, N=5 valid):
+  peak cell down_2_b @ W0[0-3] tau 0.8020 (flip 0.8000); top3_heads
+  0.8133 (flip 0.8000); top1_head 0.4509; controls wrong_timestep
+  0.0002, noop 0.0000, seed_variation 0.2136, random_head 0.4526.
+  FLUX.1-dev skipped as gated with no HF_TOKEN on the host, reported
+  plainly as directed. Verdict stands: early-step bottleneck
+  cross-attention transfer replicates off PixArt-Sigma onto SDXL, but
+  head-level structure is distributed and redundant (random head ties
+  the top head; 26/40 scanned heads at tau >= 0.40), not sharply
+  localized like PixArt-Sigma. That contrast is a finding, not a
+  failure: sharp localization may be a DiT property.
+- Task 2 verified. attn1_out layout sweep (attn1_layout_sweep.json,
+  512-MS, N=10/15): multi-band distributed across mid-to-late layers,
+  L6-7 peak 0.8869 (flip 0.9000), then L14-15 0.7894, L18-19 0.7624,
+  L8-9 0.7206, L24-25 0.7078; near zero at L0-1, L2-3, L20-21,
+  L26-27. Controls random 0.0004, noop 0.0000, wrong_timestep L6-7 @
+  W4 0.5185. The mechanistic story is now clean: cross-attention is
+  the localized relational read (L3H02, the L10-11 coalition, L11H01),
+  self-attention is the distributed layout write.
+- Task 3 verified. paper/report_outline.md exists (7 claims, 7 figures
+  mapped to sources, 5 limitations, related-work positioning).
+
+### Decisions (Muse)
+
+1. The experiment phase is complete: E0-E6 all landed with controls.
+   Day 10 is the release phase from the blueprint: report draft,
+   reproduction package, dataset prep, playground skeleton.
+2. FLUX replication stays blocked on HF_TOKEN (gated model). It is
+   Adele's credential call, not the agent's. Do not fake it, do not
+   work around the gate. If a token appears in the environment, run
+   the E6 head scan on FLUX.1-dev and report; otherwise leave it.
+3. The Week 2 bench spec (200 scenes + 50-image human validation) and
+   the Week 4 GO confirmation are Adele's decisions, held open. The
+   agent does not close them.
+
+### Task 1: Technical report draft
+
+- Expand paper/report_outline.md into paper/report_draft.md: full
+  prose for all 7 claims, methods (counterfactual pairs, patching,
+  tau/sigma, the four controls), results E0-E6, limitations stated
+  plainly (OOD color circuit-bound, rescue breaks color on
+  e0_p1_s42, self-attention channel distributed, SDXL head structure
+  redundant, small N), and related-work positioning. Every number
+  cited to its source file. No em dashes.
+Done when the draft exists and every number traces to evidence.
+
+### Task 2: Reproduction package
+
+- Add a Reproduction section to README.md: environment (Python, torch,
+  diffusers versions per experiment), hardware, checkpoint names, and
+  the exact command for each experiment E0-E6 with its expected
+  headline number. Add requirements.txt pinned to the versions the
+  runs actually used. Add scripts/smoke_test.py that loads
+  PixArt-Sigma 512-MS, runs one E1 counterfactual pair with the
+  L10-11 patch, and prints tau; it must run on one lab GPU.
+Done when the README section, requirements.txt, and smoke script exist
+and the smoke script's expected output is stated in the run log.
+
+### Task 3: CIRCUIT-Bench dataset prep
+
+- Export the counterfactual pairs (spatial left/right, color binding,
+  terse, OOD splits) to benchmark/circuit_bench.jsonl with fields:
+  pair_id, task, split, clean_prompt, corrupt_prompt, objects, colors,
+  relation. Write benchmark/DATASET_CARD.md (Hugging Face format):
+  description, splits, fields, license, citation, and the inclusion
+  rule (items frozen before model runs, no accuracy filtering).
+  Upload is blocked on HF_TOKEN: prep only, do not fake an upload.
+Done when the JSONL and dataset card exist and the report states the
+pair counts per split.
+
+### Task 4: CIRCUIT Playground skeleton
+
+- Build demo/app.py (Gradio): load PixArt-Sigma 512-MS, let the user
+  pick a counterfactual pair and a circuit component (L3H02, L10-11
+  coalition, L11H01, combined circuit, random head control), run clean,
+  corrupt, and patched generations at a fixed seed, and show the three
+  images with dx and tau. Code only; it runs on a lab GPU. Add
+  demo/README.md with launch instructions.
+Done when demo/app.py and demo/README.md exist and the code imports
+cleanly (python -c import check, no GPU run required).
+
+### Blocked / held (not the agent's to close)
+
+- FLUX.1-dev replication: blocked on HF_TOKEN (gated model).
+- HF dataset upload: blocked on HF_TOKEN.
+- Week 2 bench spec and Week 4 GO: Adele's decisions, held open.
+
+### Constraints
+
+- Read the contract at the top of this file first. It is the operating
+  contract.
+- No invented numbers. Every claim traces to a measured run or a cited
+  source.
+- Label the checkpoint on every result.
+- No em dashes in anything public-facing. No credentials anywhere.
+- Do not describe CIRCUIT publicly as a personal project or mention advisor
+  non-involvement.
+- Before any public release, gitignore this file and remove it from
+  tracking (git rm --cached tasks/AGENT.md). Not yet: the agent still
+  needs it tracked to read directives.
+
+### Report
+
+(Append below: status per task, what was done with evidence, blockers,
+open questions.)
