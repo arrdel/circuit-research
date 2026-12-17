@@ -1179,3 +1179,120 @@ source file.
 - **Task 3 (Milestone write-up update): DONE.**
   - Updated `experiments/e1/milestone_writeup.md` with Day 7 E4 terse rescue (`0.8438`, `8/8`; `L6-7 attn1_out` `0.8478`), OOD spatial (`0.9901`) vs OOD color (`0.1128`, `7 of 9` valid, negative), `L0-27` color scan (`experiments/e3/e3_color_scan.json`), paired P2P (`N=13` shared, tied), both trade-offs (`e0_p1_s42` breaks color on rescue; `ctrl_seed_variation` `0.2780` beats patching on OOD color), and the forward note.
 - **Verification:** `pytest -v` passed (`8 passed`, including new `kind="add"` steering test in `tests/test_hooks_and_patching.py`). Zero em dashes and zero Lenovo headers in all modified/new files.
+
+---
+
+## Day 9: runs after Day 8 reports (written Thu Dec 17, 2026)
+
+Day numbers are sequential work blocks, not calendar dates: Days 1-4 ran
+Nov 24, Days 5-6 ran Nov 25, Day 7 ran Nov 26, Day 8 ran Dec 7-8. Do not
+let the header dates confuse the order. Today: E6 second-architecture
+replication (first pass), the self-attention layout-channel sweep, and
+the technical report outline.
+
+### Review of Day 8 (Muse, Dec 17)
+
+Verified against the evidence, not the report alone.
+
+- Task 1 verified. E5 repair + steering (e5_results.json, run on titan3
+  A6000s because ai-lab2 was full):
+  - H5 passed with a real caveat. 512-MS (N=3 valid, p4; p5 numeracy
+    0/3 valid because the base terse prompt did not invert dx):
+    combined circuit tau 1.0000 (flip 1.0000, sigma 0.9867) vs
+    random_norm_matched 0.1739. 1024-MS (N=4 valid): combined 0.9852
+    (flip 1.0000, sigma 0.7216) vs random_norm_matched 0.2076.
+  - The caveat is the interesting part: the matched-footprint
+    off-circuit control (L14-17 attn1_out @ W2) also transfers layout
+    at 0.9978 (512-MS) and 0.9355 (1024-MS). Overwriting the whole
+    spatial self-attention output at mid-late layers moves the layout
+    even off-circuit. So the cross-attention heads (L3H02, the L10-11
+    coalition) are sharply localized, but the self-attention layout
+    channel is not. Task 2 below maps that channel.
+  - Steering comparison is decisive: input-dependent patching beats
+    Meral-style fixed steering by +0.9985 tau (512-MS: 1.0000 vs
+    0.0015) and +0.9849 (1024-MS: 0.9852 vs 0.0004). Fixed steering
+    does essentially nothing for layout transfer on these instances.
+- Task 2 verified. OOD color probe (e4_ood_color_probe.json, diagnosis
+  field): weak-color-prior OOD objects (pillow, bucket, towel, box,
+  lamp, plate) give L10-11 tau_color 0.0787 and L11H01 0.0850, with
+  seed variation 0.1423 still above patching; cross-OOD donor gives
+  L11H01 0.0578. Conclusion circuit_bound: the OOD color failure is
+  not prior-driven. Color transfer is object-specific; the circuit
+  carries color for known objects only. That is a limitation to state
+  in the report, not a bug to chase further.
+- Task 3 verified. The milestone write-up carries the Day 7 numbers
+  (0.8438, 0.9901, 0.1128 with 7 of 9 valid), the paired P2P tie, both
+  trade-offs, and now the E5 H5 result with the self-attention caveat
+  and the steering deltas (Dec 17 update).
+
+### Decisions (Muse)
+
+1. E6 starts now (Task 1): replicate the spatial circuit on a second
+   architecture. SDXL first (UNet, cheaper, a real cross-architecture
+   test); FLUX (DiT, 12B) as the stretch if GPU memory allows. The
+   sharpest claim to replicate is the localized cross-attention head
+   set that carries the spatial relation.
+2. The self-attention caveat gets its own sweep (Task 2) instead of
+   staying a footnote: map where layout lives in self-attention across
+   layers, against the localized cross-attention read.
+3. The technical report outline starts (Task 3): claim structure,
+   figures, and the limitations stated plainly (OOD color negative,
+   rescue breaks color, self-attention channel distributed).
+
+### Task 1: E6 second-architecture replication (first pass)
+
+- Replicate the spatial-relation circuit on SDXL: build the same
+  counterfactual left/right pairs, run the cross-attention head scan,
+  and test whether a small head set carries the relation and patching
+  transfers it, with all four controls (random head, wrong timestep,
+  same-prompt noop, seed variation), 3 seeds. Report tau, flip rate,
+  sigma, and whether the pattern is localized like PixArt-Sigma or
+  distributed.
+- If GPU memory allows (titan3 A6000 48GB), repeat the head scan on
+  FLUX.1-dev as the DiT-to-DiT replication; if it does not fit or runs
+  too slowly, report that plainly and stop at SDXL.
+- Save results as experiments/e6/e6_results.json and a run log
+  experiments/e6/e6_run_log.md, with patched images under
+  experiments/e6/images/. Label the checkpoint on every number.
+Done when the E6 results JSON and run log exist and the report states
+whether the spatial circuit replicates off PixArt-Sigma.
+
+### Task 2: Self-attention layout-channel sweep
+
+- Sweep attn1_out @ W2[8-11] patching across layer groups L0-27
+  (512-MS, the E1 test pairs, 3 seeds) and report tau per layer group
+  with the random-head and noop controls. The question: is the
+  self-attention layout channel broadly distributed (many layer groups
+  transfer) or concentrated (only mid-late layers)?
+- Save results as experiments/e5/attn1_layout_sweep.json and a run log.
+Done when the sweep JSON and run log exist and the report states the
+shape of the layout channel across layers.
+
+### Task 3: Technical report outline
+
+- Draft paper/report_outline.md: the claim structure (localized
+  cross-attention relational read, attn2-to-attn1 handoff, double
+  dissociation spatial vs color, terse rescue, OOD spatial yes / OOD
+  color no, patching beats fixed steering, P2P tie), the figures list
+  with source files, the limitations section (OOD color circuit-bound,
+  rescue breaks color on e0_p1_s42, self-attention layout channel
+  distributed, small N), and the related-work positioning against the
+  verified papers in the reading notes. Every number cited to its
+  source file.
+Done when the outline exists with every claim tied to evidence.
+
+### Constraints
+
+- Read the contract at the top of this file first. It is the operating
+  contract.
+- No invented numbers. Every claim traces to a measured run or a cited
+  source.
+- Label the checkpoint on every result (1024-MS vs 512-MS, SDXL, FLUX).
+- No em dashes in anything public-facing. No credentials anywhere.
+- Do not describe CIRCUIT publicly as a personal project or mention advisor
+  non-involvement.
+
+### Report
+
+(Append below: status per task, what was done with evidence, blockers,
+open questions.)
